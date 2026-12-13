@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040e1d">
+<title>雪历 — The Geometry of Experience</title>
+<link rel="icon" href="media/B01.webp">
+<link rel="stylesheet" href="space.css">
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<canvas aria-hidden="true" id="depth"></canvas>
+<div class="haze" aria-hidden="true"></div>
+<header class="folio">
+ <div class="collection">
+ <svg width="31" height="32" viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+ <defs><path id="petal" d="M0 0L-5.25-13.4 0-16.6 5.25-13.4Z M0 0 V-16.6M-4-10L0-12.6 4-10"/></defs>
+ <use href="#petal"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/>
+ </svg><span>自然雪晶</span><i></i><b>B01 — B13</b>
+ </div>
+ <button class="about" aria-haspopup="dialog" aria-expanded="false">作品说明 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v6M12 7v1.8"/></svg></button>
+</header>
+<main aria-label="十三枚自然雪晶">
+ <div class="core">
+  <svg class="ring" viewBox="-180 -180 360 360" aria-hidden="true" stroke="currentColor" stroke-width=".7" fill="none">
+   <defs>
+    <linearGradient id="grad"><stop stop-color="#cde7ff" stop-opacity="0"/><stop offset=".4" stop-color="#cde7ff" stop-opacity=".62"/><stop offset="1" stop-color="#cde7ff" stop-opacity=".12"/></linearGradient>
+    <g id="quarter">
+     <path d="M-159 0 A159 159 0 0 1 0-159" stroke="url(#grad)"/>
+     <path d="M8 -159 A159 159 0 0 1 158 -14" stroke-dasharray="1.2 6.8" opacity=".5"/>
+     <path d="M0 -164v11M-166 0h13" opacity=".58"/>
+     <circle cx="-112.43" cy="-112.43" r="2.6" fill="#0d1d33" stroke="#bed6ed"/>
+    </g>
+   </defs>
+   <use href="#quarter"/><use href="#quarter" transform="rotate(180)"/>
+  </svg>
+  <div class="identity">
+    <div class="jewel"><i></i><svg viewBox="-12 -14 24 28" width="20" height="23" fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M0-12 Q1-1 9 0 Q1 1 0 12 Q-1 1-9 0 Q-1-1 0-12Z"/></svg><i></i></div>
+    <h1>雪历</h1>
+    <p lang="en">The Geometry <br>of Experience</p>
+  </div>
+  <div class="focus" aria-hidden="true"><em></em><strong></strong><span></span></div>
+ </div>
+ <nav id="field" aria-label="选择雪晶"></nav>
+</main>
+<div class="invitation"><i></i><span>点击雪晶，观看生长</span><i></i></div>
+<dialog id="notes" aria-labelledby="note-title"><div class="paper">
+<button id="dismiss" aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.2"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+<small>THE GEOMETRY OF EXPERIENCE</small><h2 id="note-title">雪历</h2>
+<p>十三枚雪晶，来自威尔逊·本特利留下的显微照片。它们有的伸出细密的侧枝，有的在一整片冰面上留下层层纹路。</p>
+<p>选一枚雪晶，看它从晶核开始生长。拖动可转动晶体，双指可放大细节，也可以把眼前的景物换作背景。</p>
+<p class="fine">轮廓与晶纹取自照片。五秒钟的生长、厚度与光影是艺术演绎。</p>
+<div class="credit">Wilson A. Bentley<br>Smithsonian Institution Archives</div>
+</div></dialog><script src="notes.js"></script>
+<script>window.collection=[{"id":"B01","title":"铺展的六片","kind":"宽枝／扇区状","en":"Six spreading sectors"},{"id":"B02","title":"从主枝发出的细枝","kind":"枝状","en":"Branches that leave the axis"},{"id":"B03","title":"宽片的窄端","kind":"宽枝／扇区状","en":"Wide sectors, narrow ends"},{"id":"B04","title":"枝上还有枝","kind":"枝状","en":"Branches on branches"},{"id":"B05","title":"大次枝之间","kind":"枝状","en":"Paired lateral branches"},{"id":"B06","title":"三个被削平的角","kind":"连续板状","en":"Three truncated corners"},{"id":"B07","title":"六角板中的环","kind":"连续板状","en":"Rings inside a plate"},{"id":"B08","title":"六叶纹所在的板","kind":"连续板状","en":"A six-lobed pattern"},{"id":"B09","title":"不均衡的边缘","kind":"连续板状","en":"An uneven perimeter"},{"id":"B10","title":"枝条相遇处","kind":"枝状","en":"Where branches meet"},{"id":"B11","title":"有细齿的连续板","kind":"连续板状","en":"Toothed tips on a continuous plate"},{"id":"B12","title":"从中心走入深凹","kind":"枝状","en":"Deep gaps among broad branches"},{"id":"B13","title":"梳齿环与外缘","kind":"连续板状","en":"A comb-like ring inside the rim"}]</script>
+<script src="space.js"></script>
+</body>
+</html>
