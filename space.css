@@ -35,11 +35,27 @@ h1{font:400 min(5.35vw,8.6vh)/1.3 var(--serif);margin:0;letter-spacing:.29em;tex
 .flake img{display:block;position:absolute;width:200%;height:200%;left:-50%;top:-50%;object-fit:contain;transform:rotate(var(--r)) scale(.5);opacity:var(--lum);filter:contrast(1.17) drop-shadow(0 0 5px #71baff3b);transition:transform .62s cubic-bezier(.2,.68,.24,1),filter .46s,opacity .5s}
 .flake .serial{position:absolute;top:calc(100% + 1px);font:italic clamp(12px,1.56vh,17px)/1 var(--roman);letter-spacing:.16em;text-indent:.16em;pointer-events:none;transition:color .3s,transform .45s;text-shadow:0 1px 6px #040a17}
 .flake.active,.flake:focus-visible{z-index:3}
-.flake.active img,.flake:focus-visible img{transform:rotate(calc(var(--r) + 9deg)) scale(.595);filter:contrast(1.15) brightness(1.22) drop-shadow(0 0 10px #cce9ffaa) drop-shadow(0 0 32px #61a7ffba);opacity:1}
+.flake.active img,.flake:focus-visible img{transform:rotate(var(--r)) scale(.595);filter:contrast(1.15) brightness(1.22) drop-shadow(0 0 10px #cce9ffaa) drop-shadow(0 0 32px #61a7ffba);opacity:1}
 .flake.active .serial,.flake:focus-visible .serial{transform:translateY(calc(var(--diameter)*.1));color:white}
 .flake.active .float:before{opacity:1}
-.flake.active .float{animation-play-state:paused}
-@keyframes drift{0%{transform:translate(-1.7%,-3%) rotate(-2.6deg)}100%{transform:translate(2%,3%) rotate(3.2deg)}}
+/* Keep the link and number still. Spin independently of the hover zoom. */
+.flake img{animation:spin var(--period,82s) linear infinite}
+.flake:nth-child(2){--period:71s}
+.flake:nth-child(3){--period:86s}
+.flake:nth-child(4){--period:94s}
+.flake:nth-child(5){--period:88s}
+.flake:nth-child(6){--period:63s}
+.flake:nth-child(7){--period:76s}
+.flake:nth-child(8){--period:65s}
+.flake:nth-child(9){--period:73s}
+.flake:nth-child(10){--period:91s}
+.flake:nth-child(11){--period:78s}
+.flake:nth-child(12){--period:96s}
+.flake:nth-child(13){--period:68s}
+.flake:nth-child(4n+2) img,.flake:nth-child(4n+3) img{animation-direction:reverse}
+.flake:is(.active,:focus-visible) .float,.flake:is(.active,:focus-visible) img{animation-play-state:paused}
+@keyframes spin{from{rotate:0turn}to{rotate:1turn}}
+@keyframes drift{0%{transform:translate(-1.7%,-3%)}100%{transform:translate(2%,3%)}}
 .invitation{display:flex;align-items:center;justify-content:center;gap:17px;position:absolute;bottom:4vh;left:0;right:0;letter-spacing:.24em;font-size:13px;color:#c7ddf1;pointer-events:none}
 .invitation i{width:60px}
 @media(max-aspect-ratio:1/1){
@@ -70,4 +86,4 @@ h1{font:400 min(5.35vw,8.6vh)/1.3 var(--serif);margin:0;letter-spacing:.29em;tex
  .flake .serial{font-size:10px}.flake{min-width:0;min-height:0;width:var(--diameter);height:var(--diameter)}
 }
 @media(max-height:265px) and (orientation:landscape){.folio,.serial,.identity p,.ring{display:none}}
-@media(prefers-reduced-motion:reduce){.flake .float{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.flake .float,.flake img{animation:none}*{transition:none!important}}
