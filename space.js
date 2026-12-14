@@ -28,8 +28,6 @@ function highlight(index){
  const d=collection[index]
  nodes[index].classList.add('active')
  $('.focus em').textContent=d.id
- $('.focus strong').textContent=d.title
- $('.focus span').textContent=d.kind
 }
 function release(){clearTimeout(leave);leave=setTimeout(()=>highlight(null),90)}
 for(const [i,s] of collection.entries()){
@@ -37,7 +35,7 @@ for(const [i,s] of collection.entries()){
  a.href=s.id+'/index.html'
  if(location.protocol!=='file:')a.href=s.id+'/'
  a.className='flake'
- a.setAttribute('aria-label',s.id+' '+s.title+'，'+s.kind)
+ a.setAttribute('aria-label','查看雪晶 '+s.id)
  for(const [key,value] of Object.entries({x,y,s:size,r:r+'deg',lum,mx,my,ms,speed:(5+i%5*.81)+'s',lag:(-i*3.46)+'s'}))a.style.setProperty('--'+key,value)
  a.innerHTML='<div class="float"><img draggable="false" alt="" src="media/'+s.id+'.webp"></div><span class="serial">'+s.id+'</span>'
  a.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')highlight(i)})

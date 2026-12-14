@@ -58,7 +58,7 @@ footer button[aria-pressed=true]:after{opacity:1}
 @media(min-aspect-ratio:1/1){.orbits{width:72vh;height:72vh}}
 @media(max-aspect-ratio:1/1) and (min-aspect-ratio:2/3){.orbits{width:76vmin;height:76vmin}}
 </style>
-<link rel="stylesheet" href="../notes.css"></head>
+<link rel="stylesheet" href="../notes.css?v=3"></head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <video id="live" muted autoplay playsinline webkit-playsinline disablepictureinpicture aria-hidden="true"></video>
@@ -78,12 +78,12 @@ footer button[aria-pressed=true]:after{opacity:1}
  <use href="#arc"/><use href="#arc" transform="rotate(180 200 200)"/>
 </svg>
 <canvas id="ice" aria-label="雪历 B01 雪晶生长动画"></canvas>
-<header><a class="back" href="../index.html" aria-label="返回全部雪晶"><svg width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M26 12H3m8-8-8 8 8 8"/></svg></a>
+<header><a class="back" href="../index.html" aria-label="返回全部雪晶"><svg width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M26 12H3m8-8-8 8"/></svg></a>
  <h1>雪历</h1>
  <span lang="en">The Geometry<br>of Experience</span>
- <i aria-hidden="true"></i><em>B01</em>
+ <i aria-hidden="true"></i><button class="about specimen" aria-haspopup="dialog" aria-expanded="false" aria-label="查看 B01 测量数据"><em>B01</em><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v6M12 7v1.8"/></svg></button>
 </header>
-<button class="about specimen" aria-haspopup="dialog" aria-expanded="false" aria-label="查看铺展的六片的资料"><span>铺展的六片</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v6M12 7v1.8"/></svg></button><footer role="group" aria-label="选择背景">
+<footer role="group" aria-label="选择背景">
  <button id="space" type="button" aria-pressed="true" disabled>
   <svg aria-hidden="true" viewBox="-18 -18 36 36" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round">
    <defs><path id="facet" d="M-4-6.93L-5-13.12 0-16 5-13.12 4-6.93 0 0ZM0-16V0"/></defs>
@@ -3720,7 +3720,13 @@ three/build/three.module.js:
 */
 </script>
 <dialog id="notes" aria-labelledby="note-title"><div class="paper">
-<button id="dismiss" aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.2"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
-<small>B01　 /　宽枝／扇区状</small><h2 id="note-title">铺展的六片</h2><em lang="en">Six spreading sectors</em><p>六片宽阔的扇面在中央连成一体。沿外缘绕一圈，可以看到六道切入晶片的缺口，深浅各不相同。</p><div class="credit">Wilson A. Bentley<br>Smithsonian Institution Archives<br>SIA2013-09167</div>
-</div></dialog><script src="../notes.js"></script></body>
+<button id="dismiss" aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.2"><path d="m4 4 16 16M4 20 20 4"/></svg></button>
+<div class="record-top"><div><h2 id="note-title">B01</h2><div class="kind">宽枝／扇区状</div></div><svg viewBox="-130 -130 260 260" aria-label="B01 轮廓与径线示意" role="img" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+ <path d="M-6,-111 4,-107 15,-101 25,-95 31,-92 33,-87 34,-75 33,-66 38,-70 43,-74 50,-78 58,-81 70,-76 83,-69 94,-61 96,-57 97,-40 98,-20 91,-16 83,-10 75,-3 83,1 92,6 99,11 100,24 102,53 92,60 81,67 68,76 61,74 54,70 48,67 41,63 42,69 43,78 43,88 42,91 30,101 19,108 8,115 -10,107 -28,98 -31,96 -33,86 -34,74 -34,70 -41,74 -52,79 -58,83 -74,75 -84,70 -97,64 -98,51 -99,33 -99,21 -93,16 -85,10 -74,5 -81,1 -93,-4 -101,-9 -102,-24 -103,-39 -104,-51 -96,-57 -84,-65 -73,-71 -67,-74 -55,-70 -45,-64 -41,-61 -42,-66 -42,-77 -42,-86 -41,-90 -29,-98 -17,-105Z"/><path opacity=".62" stroke-dasharray="4 5" d="M0 0L-6 -111"/><circle cx="-6" cy="-111" r="3.3" fill="currentColor"/><path opacity=".62" stroke-dasharray="4 5" d="M0 0L94 -61"/><circle cx="94" cy="-61" r="3.3" fill="currentColor"/><path opacity=".62" stroke-dasharray="4 5" d="M0 0L102 53"/><circle cx="102" cy="53" r="3.3" fill="currentColor"/><path opacity=".62" stroke-dasharray="4 5" d="M0 0L8 115"/><circle cx="8" cy="115" r="3.3" fill="currentColor"/><path opacity=".62" stroke-dasharray="4 5" d="M0 0L-97 64"/><circle cx="-97" cy="64" r="3.3" fill="currentColor"/><path opacity=".62" stroke-dasharray="4 5" d="M0 0L-104 -51"/><circle cx="-104" cy="-51" r="3.3" fill="currentColor"/><circle r="3" fill="currentColor"/><g class="axis-ids" text-anchor="middle" stroke="none" fill="currentColor" font-size="28"><text x="-8" y="-148">A1</text><text x="131" y="-76">A2</text><text x="138" y="80">A3</text><text x="10" y="164">A4</text><text x="-131" y="93">A5</text><text x="-140" y="-61">A6</text></g></svg></div>
+ <dl><div><dt>可辨径向端点</dt><dd>6</dd></div><div><dt>最短径长 / 最长径长</dt><dd>0.959</dd></div><div><dt>75% 处截宽 / 轴长</dt><dd>0.637–0.681</dd></div><div><dt>旋转 60° 轮廓交并比</dt><dd>0.9677</dd></div></dl>
+ <details><summary>原图径线数据</summary>
+ <table aria-label="原图二维投影量测"><thead><tr><th>径线</th><th>方向角</th><th>径长 (px)</th><th>归一化</th></tr></thead><tbody><tr><th scope="row">A1</th><td>93.03°</td><td>680.95</td><td>0.959</td></tr><tr><th scope="row">A2</th><td>32.77°</td><td>687.36</td><td>0.968</td></tr><tr><th scope="row">A3</th><td>332.38°</td><td>703.14</td><td>0.990</td></tr><tr><th scope="row">A4</th><td>273.75°</td><td>703.51</td><td>0.991</td></tr><tr><th scope="row">A5</th><td>213.22°</td><td>710.04</td><td>1.000</td></tr><tr><th scope="row">A6</th><td>153.90°</td><td>709.30</td><td>0.999</td></tr></tbody></table>
+ <p>原图水平向右为 0°，逆时针计角。径长为二维投影的像素读数。最长径线记为 1。</p></details>
+ <div class="credit" lang="en"><div>Wilson A. Bentley<span>c. 1890</span></div><div>Smithsonian Institution Archives</div><div class="ref">No. 10<span>SIA2013-09167</span></div></div>
+</div></dialog><script src="../notes.js?v=3"></script></body>
 </html>

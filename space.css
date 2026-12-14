@@ -22,9 +22,7 @@ body{font-family:var(--serif);-webkit-font-smoothing:antialiased;user-select:non
 h1{font:400 min(5.35vw,8.6vh)/1.3 var(--serif);margin:0;letter-spacing:.29em;text-indent:.29em;text-shadow:0 0 27px #a0c6ff50}
 .identity p{margin:1.55vh 0 0;font:400 min(1.02vw,1.72vh)/1.8 var(--roman);letter-spacing:.29em;text-indent:.29em;color:#cbe0f6;text-transform:uppercase}
 .focus{opacity:0;transform:translateY(6px);width:100%}
-.focus em{font:italic min(2vw,3.4vh) var(--roman);letter-spacing:.14em;color:#cee8ff}
-.focus strong{font:400 min(2.02vw,3.27vh) var(--serif);margin:1.65vh 0;letter-spacing:.12em}
-.focus span{font-size:min(1.12vw,1.85vh);letter-spacing:.23em;color:#abc6dd}
+.focus em{font:italic min(4.6vw,7.4vh) var(--roman);letter-spacing:.08em;color:#ecf5ff}
 .inspect .identity{opacity:0;transform:translateY(-6px)}
 .inspect .focus{opacity:1;transform:none}
 .inspect .ring{transform:rotate(30deg) scale(.95);opacity:1}
