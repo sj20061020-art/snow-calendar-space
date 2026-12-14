@@ -16,6 +16,7 @@ const places=[
  [8,48,8.5,-18,.77, 83,90,19]
 ]
 const motion=matchMedia('(prefers-reduced-motion:reduce)')
+const handheld=matchMedia('(pointer:coarse), (max-width:700px)').matches
 const nodes=[]
 let active=null,leave
 function highlight(index){
@@ -37,7 +38,13 @@ for(const [i,s] of collection.entries()){
  a.className='flake'
  a.setAttribute('aria-label','查看雪晶 '+s.id)
  for(const [key,value] of Object.entries({x,y,s:size,r:r+'deg',lum,mx,my,ms,speed:(5+i%5*.81)+'s',lag:(-i*3.46)+'s'}))a.style.setProperty('--'+key,value)
- a.innerHTML='<div class="float"><img draggable="false" alt="" src="media/'+s.id+'.webp"></div><span class="serial">'+s.id+'</span>'
+ a.innerHTML='<div class="float"><img draggable="false" alt=""></div><span class="serial">'+s.id+'</span>'
+ const img=a.querySelector('img')
+ const sources=[...(!handheld?['media/'+s.id+'.webp']:[]),s.preview,
+  'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-135 -135 270 270"><path d="'+s.path+'" fill="#95b7d8" fill-opacity=".6" stroke="white" stroke-width="3"/></svg>')]
+ function loadImage(){if(sources.length)img.src=sources.shift()}
+ img.onerror=loadImage
+ loadImage()
  a.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')highlight(i)})
  a.addEventListener('pointerdown',()=>highlight(i))
  a.addEventListener('pointerleave',release)
@@ -49,7 +56,7 @@ for(const [i,s] of collection.entries()){
 window.addEventListener('pageshow',()=>highlight(null))
 const sky=$('#depth'),ctx=sky.getContext('2d')
 function renderSky(){
- const w=sky.width=Math.round(innerWidth*Math.min(devicePixelRatio,2,2300/innerWidth))
+ const w=sky.width=Math.round(innerWidth*Math.min(devicePixelRatio,handheld?1.5:2,2300/innerWidth))
  const h=sky.height=Math.round(innerHeight*w/innerWidth),short=Math.min(w,h)
  let seed=1288
  const rng=()=>((seed=seed*16807%2147483647)/2147483647)
@@ -85,7 +92,8 @@ function renderSky(){
  ctx.globalCompositeOperation='source-over'
 }
 renderSky()
-window.addEventListener('resize',renderSky)
+let resizeTimer
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(renderSky,120)})
 if(!motion.matches){
  let pending=false,tx=0,ty=0
  document.addEventListener('pointermove',event=>{
@@ -101,4 +109,3 @@ if(!motion.matches){
   })
  })
 }
-
